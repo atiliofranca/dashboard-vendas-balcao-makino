@@ -1,0 +1,132 @@
+# ========================================
+# Dashboard de Vendas - .gitignore
+# ========================================
+
+# Ambiente Virtual Python
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# Arquivos Python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Distribuição e empacotamento
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Configurações do Streamlit
+.streamlit/secrets.toml
+# .streamlit/config.toml  # Descomente se não quiser versionar configurações
+
+# Arquivos de log
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+
+# Cache
+.cache/
+cache/
+
+# IDE e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.lnk
+
+# Arquivos de configuração sensíveis
+config.ini
+settings.json
+secrets.json
+.env
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos de teste e desenvolvimento
+test_data/
+local/
+dev/
+
+# Arquivos de backup
+*.backup
+*.bak
+*.old
+
+# Arquivos compactados
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Documentos (opcional - descomente se necessário)
+# *.doc
+# *.docx
+# *.pdf
+# *.ppt
+# *.pptx
+# *.xls
+# *.xlsx
+
+# Dados sensíveis (opcional - descomente se necessário)
+# *.csv
+# vendas.csv
+# operadores.csv
+
+# Arquivos de mídia (opcional - descomente se necessário)
+# *.mp3
+# *.mp4
+# *.avi
+# *.mov
+# *.wmv
+# *.flv
+# *.mkv
+
+# Arquivos de imagem (opcional - descomente se necessário)
+# *.jpg
+# *.jpeg
+# *.png
+# *.gif
+# *.bmp
+# *.tiff
+# *.svg

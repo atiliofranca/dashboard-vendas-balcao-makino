@@ -1,0 +1,8 @@
+[server]
+# Configurações do servidor
+port = 8502
+baseUrlPath = "/dashboard-vendas"
+
+[browser]
+# Configurações do navegador
+gatherUsageStats = false
