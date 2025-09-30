@@ -34,6 +34,22 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Desabilitar menu nativo do Streamlit (canto superior direito)
+st.markdown("""
+<style>
+/* Esconder menu nativo do Streamlit */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+.stDeployButton {display:none;}
+div[data-testid="stToolbar"] {display:none;}
+.stApp > header {display:none;}
+.stApp > div[data-testid="stHeader"] {display:none;}
+.stApp > div[data-testid="stToolbar"] {display:none;}
+.stApp > div[data-testid="stDecoration"] {display:none;}
+</style>
+""", unsafe_allow_html=True)
+
 # Configuração de tema
 def apply_theme():
     """Aplica o tema selecionado com layout idêntico"""
@@ -83,361 +99,450 @@ def apply_theme():
         .stColumns {
             gap: 1rem !important;
         }
+        /* CSS para calendário (date picker) no tema escuro */
+        div[data-baseweb="popover"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        div[data-baseweb="calendar"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        div[data-baseweb="calendar"] * {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        div[data-baseweb="calendar"] button {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        div[data-baseweb="calendar"] button:hover {
+            background-color: #404040 !important;
+            color: #fafafa !important;
+        }
+        div[data-baseweb="calendar"] div[role="gridcell"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        div[data-baseweb="calendar"] div[role="gridcell"]:hover {
+            background-color: #404040 !important;
+            color: #fafafa !important;
+        }
+        /* CSS para dropdown do selectbox no tema escuro */
+        ul[data-testid="stSelectboxVirtualDropdown"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] li {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] li:hover {
+            background-color: #404040 !important;
+            color: #fafafa !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"] {
+            background-color: #404040 !important;
+            color: #fafafa !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] * {
+            background-color: transparent !important;
+            color: #fafafa !important;
+        }
+        /* CSS para checkbox/toggle no tema escuro */
+        .stCheckbox label {
+            color: #fafafa !important;
+        }
+        .stCheckbox label p {
+            color: #fafafa !important;
+        }
+        .stCheckbox label div[data-testid="stMarkdownContainer"] {
+            color: #fafafa !important;
+        }
+        .stCheckbox label div[data-testid="stMarkdownContainer"] p {
+            color: #fafafa !important;
+        }
+        /* Interruptor do checkbox no tema escuro */
+        .stCheckbox input[type="checkbox"] {
+            accent-color: #1f77b4 !important;
+        }
         </style>
         """, unsafe_allow_html=True)
     else:
-        # Modo claro - aplicar CSS para garantir mesmo layout e texto escuro
+        # Modo claro - aplicar CSS simples para tons de cinza
         st.markdown("""
         <style>
-        /* Garantir layout idêntico em ambos os modos */
+        /* CSS simples para tema claro com tons de cinza */
         .stApp {
-            background-color: #ffffff !important;
-            color: #262730 !important;
+            background-color: #e8eaed !important;
         }
         .main .block-container {
-            background-color: #ffffff !important;
-            color: #262730 !important;
-            padding-top: 1rem !important;
-            padding-bottom: 1rem !important;
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
+            background-color: #e8eaed !important;
         }
         .stSidebar {
-            background-color: #f0f2f6 !important;
-            color: #262730 !important;
+            background-color: #f1f3f4 !important;
         }
         .stSidebar .sidebar-content {
-            background-color: #f0f2f6 !important;
-            color: #262730 !important;
+            background-color: #f1f3f4 !important;
         }
-        /* Forçar texto escuro em todos os elementos */
-        .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {
-            color: #262730 !important;
-        }
-        /* Selectbox - texto branco dentro da caixa, label preto */
-        .stSelectbox label {
-            color: #262730 !important;
-        }
+        /* CSS para tornar elementos claros no tema claro */
         .stSelectbox div[data-baseweb="select"] {
-            color: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #262730 !important;
         }
         .stSelectbox div[data-baseweb="select"] input {
-            color: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #262730 !important;
         }
         .stSelectbox div[data-baseweb="select"] div {
-            color: #ffffff !important;
-        }
-        .stDateInput, .stDateInput label, .stDateInput div {
-            color: #262730 !important;
-        }
-        .stButton, .stButton button {
-            color: #262730 !important;
-        }
-        .stTabs, .stTabs button {
-            color: #262730 !important;
-        }
-        .stTextInput, .stTextInput label, .stTextInput input {
-            color: #262730 !important;
-        }
-        /* Forçar mesmo espaçamento para todos os elementos */
-        .stMetric {
-            background-color: transparent !important;
-            border: none !important;
-            padding: 0.5rem !important;
-            margin: 0 !important;
-            color: #262730 !important;
-        }
-        .stMetric label {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] div {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] span {
-            color: #262730 !important;
-        }
-        .stDataFrame {
-            background-color: transparent !important;
-            color: #262730 !important;
-        }
-        /* Garantir que gráficos tenham mesmo tamanho */
-        .js-plotly-plot {
-            width: 100% !important;
-            height: auto !important;
-        }
-        /* Forçar mesmo espaçamento para headers */
-        .stHeader {
-            margin-bottom: 1rem !important;
-            color: #262730 !important;
-        }
-        /* Garantir mesmo espaçamento para colunas */
-        .stColumns {
-            gap: 1rem !important;
-        }
-        /* Forçar texto escuro em elementos específicos */
-        .stAlert, .stAlert p {
-            color: #262730 !important;
-        }
-        .stSuccess, .stSuccess p {
-            color: #262730 !important;
-        }
-        .stWarning, .stWarning p {
-            color: #262730 !important;
-        }
-        .stError, .stError p {
-            color: #262730 !important;
-        }
-        .stInfo, .stInfo p {
-            color: #262730 !important;
-        }
-        /* Forçar texto preto em elementos de texto básicos */
-        .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {
-            color: #262730 !important;
-        }
-        /* Métricas - valores em preto para contraste */
-        .stMetric label {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] div {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] span {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] p {
-            color: #262730 !important;
-        }
-        .stMetric div[data-testid="metric-container"] h1, 
-        .stMetric div[data-testid="metric-container"] h2, 
-        .stMetric div[data-testid="metric-container"] h3, 
-        .stMetric div[data-testid="metric-container"] h4, 
-        .stMetric div[data-testid="metric-container"] h5, 
-        .stMetric div[data-testid="metric-container"] h6 {
-            color: #262730 !important;
-        }
-        /* Menus e botões - texto branco */
-        .stButton button {
-            color: #ffffff !important;
-        }
-        .stSelectbox label {
-            color: #262730 !important;
-        }
-        .stSelectbox div[data-baseweb="select"] * {
-            color: #ffffff !important;
-        }
-        .stSelectbox div[data-baseweb="select"] input {
-            color: #ffffff !important;
-        }
-        .stSelectbox div[data-baseweb="select"] div {
-            color: #ffffff !important;
-        }
-        .stDateInput label {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
         .stDateInput div[data-baseweb="input"] {
-            color: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #262730 !important;
         }
         .stDateInput div[data-baseweb="input"] input {
-            color: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stTextInput input {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stCheckbox label {
+            color: #262730 !important;
         }
         .stTabs button {
             color: #262730 !important;
         }
-        .stTextInput label {
+        .stMarkdown {
             color: #262730 !important;
         }
-        .stTextInput input {
-            color: #ffffff !important;
-        }
-        /* CSS específico para elementos com baixo contraste */
-        .stCheckbox label {
+        .stMarkdown p {
             color: #262730 !important;
         }
-        .stRadio label {
+        .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {
             color: #262730 !important;
         }
-        .stSlider label {
+        /* Botões claros no tema claro */
+        .stButton button {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+            border: 1px solid #d1d5db !important;
+        }
+        .stButton button:hover {
+            background-color: #f9fafb !important;
             color: #262730 !important;
         }
-        /* Forçar texto preto em todos os elementos de texto que não são inputs */
+        /* Sidebar - textos pretos */
         .stSidebar .stMarkdown {
             color: #262730 !important;
         }
         .stSidebar .stMarkdown p {
             color: #262730 !important;
         }
-        .stSidebar .stMarkdown h1, 
-        .stSidebar .stMarkdown h2, 
-        .stSidebar .stMarkdown h3, 
-        .stSidebar .stMarkdown h4, 
-        .stSidebar .stMarkdown h5, 
+        .stSidebar .stMarkdown h1, .stSidebar .stMarkdown h2, .stSidebar .stMarkdown h3, 
+        .stSidebar .stMarkdown h4, .stSidebar .stMarkdown h5, .stSidebar .stMarkdown h6 {
+            color: #262730 !important;
+        }
+        .stSidebar .stHeader {
+            color: #262730 !important;
+        }
+        .stSidebar .stSubheader {
+            color: #262730 !important;
+        }
+        /* Labels dos campos na sidebar */
+        .stSidebar .stSelectbox label {
+            color: #262730 !important;
+        }
+        .stSidebar .stDateInput label {
+            color: #262730 !important;
+        }
+        .stSidebar .stTextInput label {
+            color: #262730 !important;
+        }
+        /* Tabs do Gerenciar Vendedores */
+        .stSidebar .stTabs button {
+            color: #262730 !important;
+        }
+        .stSidebar .stTabs button[aria-selected="true"] {
+            color: #262730 !important;
+        }
+        .stSidebar .stTabs button[aria-selected="false"] {
+            color: #262730 !important;
+        }
+        .stSidebar .stTabs button span {
+            color: #262730 !important;
+        }
+        .stSidebar .stTabs button div {
+            color: #262730 !important;
+        }
+        .stSidebar .stTabs button * {
+            color: #262730 !important;
+        }
+        /* Elementos específicos que ainda estão pretos no tema claro */
+        /* Seção Tema */
+        .stSidebar .stMarkdown h3 {
+            color: #262730 !important;
+        }
+        .stSidebar .stMarkdown h4 {
+            color: #262730 !important;
+        }
+        .stSidebar .stMarkdown h5 {
+            color: #262730 !important;
+        }
         .stSidebar .stMarkdown h6 {
             color: #262730 !important;
         }
-        /* CSS específico para texto preto em elementos de texto */
-        .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6,
-        .stSelectbox label, .stDateInput label, .stTextInput label, .stRadio label, .stSlider label,
-        .stMetric label {
+        /* Interruptor/Toggle */
+        .stSidebar .stToggle {
+            background-color: #ffffff !important;
+            border: 1px solid #d1d5db !important;
+        }
+        .stSidebar .stToggle button {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        /* CSS específico para as abas do gerenciar vendedores */
-        .stTabs button {
+        .stSidebar .stToggle label {
             color: #262730 !important;
         }
-        .stTabs button[aria-selected="true"] {
+        .stSidebar .stToggle label p {
             color: #262730 !important;
         }
-        .stTabs button[aria-selected="false"] {
+        .stSidebar .stToggle label span {
             color: #262730 !important;
         }
-        .stTabs button span {
+        /* Calendário/Popup do DateInput */
+        .stDateInput .stDateInput > div > div {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        .stTabs button div {
+        .stDateInput .stDateInput > div > div > div {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        .stTabs button * {
+        /* Dropdown do Selectbox */
+        .stSelectbox .stSelectbox > div > div {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        /* CSS específico APENAS para valores das métricas do resumo de vendas */
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] {
+        .stSelectbox .stSelectbox > div > div > div {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] * {
+        /* Popups e modais */
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] span {
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] div {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] p {
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] div:hover {
+            background-color: #f9fafb !important;
             color: #262730 !important;
         }
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] h1, 
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] h2, 
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] h3, 
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] h4, 
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] h5, 
-        .stMetric div[data-testid="metric-container"] div[data-testid="metric-value"] h6 {
+        /* Calendário popup */
+        .stDateInput div[data-baseweb="input"] div[role="dialog"] {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        /* CSS adicional para garantir que os valores sejam pretos */
-        .stMetric div[data-testid="metric-container"] > div:last-child {
+        .stDateInput div[data-baseweb="input"] div[role="dialog"] div {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        .stMetric div[data-testid="metric-container"] > div:last-child * {
+        /* Elementos específicos do Streamlit que podem estar pretos */
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"] {
+            background-color: #ffffff !important;
             color: #262730 !important;
         }
-        /* CSS específico para o texto "Modo Escuro" */
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"] div {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"] div:hover {
+            background-color: #f9fafb !important;
+            color: #262730 !important;
+        }
+        .stApp .stDateInput div[data-baseweb="input"] div[role="dialog"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stApp .stDateInput div[data-baseweb="input"] div[role="dialog"] div {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        /* CSS mais específico para garantir que funcione */
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"],
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"] *,
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"] div,
+        .stApp .stSelectbox div[data-baseweb="select"] div[role="listbox"] span {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stApp .stDateInput div[data-baseweb="input"] div[role="dialog"],
+        .stApp .stDateInput div[data-baseweb="input"] div[role="dialog"] *,
+        .stApp .stDateInput div[data-baseweb="input"] div[role="dialog"] div,
+        .stApp .stDateInput div[data-baseweb="input"] div[role="dialog"] span {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        /* CSS para calendário (date picker) no tema claro */
+        div[data-baseweb="popover"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        div[data-baseweb="calendar"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        div[data-baseweb="calendar"] * {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        div[data-baseweb="calendar"] button {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        div[data-baseweb="calendar"] button:hover {
+            background-color: #f8f9fa !important;
+            color: #262730 !important;
+        }
+        div[data-baseweb="calendar"] div[role="gridcell"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        div[data-baseweb="calendar"] div[role="gridcell"]:hover {
+            background-color: #f8f9fa !important;
+            color: #262730 !important;
+        }
+        /* CSS para dropdown do selectbox no tema claro */
+        ul[data-testid="stSelectboxVirtualDropdown"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] li {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] li:hover {
+            background-color: #f8f9fa !important;
+            color: #262730 !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"] {
+            background-color: #f8f9fa !important;
+            color: #262730 !important;
+        }
+        ul[data-testid="stSelectboxVirtualDropdown"] * {
+            background-color: transparent !important;
+            color: #262730 !important;
+        }
+        /* CSS para checkbox/toggle no tema claro */
         .stCheckbox label {
             color: #262730 !important;
         }
         .stCheckbox label p {
             color: #262730 !important;
         }
-        .stCheckbox label span {
+        .stCheckbox label div[data-testid="stMarkdownContainer"] {
             color: #262730 !important;
         }
-        /* Exceções para inputs e elementos interativos */
-        .stButton button,
-        .stSelectbox div[data-baseweb="select"] *,
-        .stDateInput div[data-baseweb="input"] *,
-        .stTextInput input {
-            color: #ffffff !important;
+        .stCheckbox label div[data-testid="stMarkdownContainer"] p {
+            color: #262730 !important;
         }
-        /* Interruptor com bordas pretas e fundo mais visível */
-        .stCheckbox input[type="checkbox"] {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
+        /* Interruptor (fundo do switch) no tema claro */
+        .stCheckbox label > div:first-child {
+            background-color: #4a5568 !important;
         }
-        .stCheckbox .stCheckbox > div {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        .stCheckbox div[data-testid="stCheckbox"] {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        .stCheckbox div[data-testid="stCheckbox"] > div {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        /* CSS para toggle switch específico */
-        .stToggle {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        .stToggle > div {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        /* CSS para elementos de toggle */
-        [data-testid="stToggle"] {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        [data-testid="stToggle"] > div {
-            border: 3px solid #262730 !important;
-            background-color: #f0f2f6 !important;
-        }
-        /* Garantir texto branco em TODOS os botões */
-        .stButton button {
-            color: #ffffff !important;
-        }
-        .stButton button * {
-            color: #ffffff !important;
-        }
-        .stButton button span {
-            color: #ffffff !important;
-        }
-        .stButton button div {
-            color: #ffffff !important;
-        }
-        /* CSS específico para botões da sidebar */
-        .stSidebar .stButton button {
-            color: #ffffff !important;
-        }
-        .stSidebar .stButton button * {
-            color: #ffffff !important;
-        }
-        .stSidebar .stButton button span {
-            color: #ffffff !important;
-        }
-        /* CSS específico para botões de upload */
-        .stFileUploader button {
-            color: #ffffff !important;
-        }
-        .stFileUploader button * {
-            color: #ffffff !important;
-        }
-        .stFileUploader button span {
-            color: #ffffff !important;
-        }
-        .stFileUploader div[data-testid="stFileUploader"] button {
-            color: #ffffff !important;
-        }
-        .stFileUploader div[data-testid="stFileUploader"] button * {
-            color: #ffffff !important;
-        }
-        /* CSS específico para botões de interface (não métricas) */
-        .stButton button,
-        .stSidebar .stButton button,
-        .stFileUploader button,
-        .stFileUploader div[data-testid="stFileUploader"] button {
-            color: #ffffff !important;
-        }
-        .stButton button *,
-        .stSidebar .stButton button *,
-        .stFileUploader button *,
-        .stFileUploader div[data-testid="stFileUploader"] button * {
-            color: #ffffff !important;
+        /* Bolinha do switch no tema claro */
+        .stCheckbox label > div:first-child > div {
+            background-color: #ffffff !important;
         }
         </style>
+        <script>
+        // JavaScript para forçar mudanças no tema claro
+        function forceLightTheme() {
+            // Detectar se estamos no tema claro
+            const appElement = document.querySelector('.stApp');
+            if (appElement && appElement.style.backgroundColor.includes('e8eaed')) {
+                
+                // Forçar textos pretos na sidebar
+                const sidebarTexts = document.querySelectorAll('.stSidebar h1, .stSidebar h2, .stSidebar h3, .stSidebar h4, .stSidebar h5, .stSidebar h6, .stSidebar .stMarkdown, .stSidebar .stMarkdown p');
+                sidebarTexts.forEach(el => {
+                    el.style.color = '#262730';
+                });
+                
+                // Forçar botões claros
+                const buttons = document.querySelectorAll('.stButton button');
+                buttons.forEach(btn => {
+                    btn.style.backgroundColor = '#ffffff';
+                    btn.style.color = '#262730';
+                    btn.style.border = '1px solid #d1d5db';
+                });
+                
+                // Forçar toggle claro
+                const toggles = document.querySelectorAll('.stToggle, .stToggle button, .stToggle label');
+                toggles.forEach(toggle => {
+                    toggle.style.backgroundColor = '#ffffff';
+                    toggle.style.color = '#262730';
+                    toggle.style.border = '1px solid #d1d5db';
+                });
+                
+                // Forçar dropdowns claros
+                const dropdowns = document.querySelectorAll('.stSelectbox div[data-baseweb="select"]');
+                dropdowns.forEach(dropdown => {
+                    dropdown.style.backgroundColor = '#ffffff';
+                    dropdown.style.color = '#262730';
+                });
+                
+                // Forçar inputs claros
+                const inputs = document.querySelectorAll('.stDateInput div[data-baseweb="input"], .stTextInput input');
+                inputs.forEach(input => {
+                    input.style.backgroundColor = '#ffffff';
+                    input.style.color = '#262730';
+                });
+                
+                // Forçar tabs claros
+                const tabs = document.querySelectorAll('.stTabs button');
+                tabs.forEach(tab => {
+                    tab.style.color = '#262730';
+                });
+                
+                // Forçar popups/dropdowns claros
+                const popups = document.querySelectorAll('[role="listbox"], [role="dialog"]');
+                popups.forEach(popup => {
+                    popup.style.backgroundColor = '#ffffff';
+                    popup.style.color = '#262730';
+                });
+                
+                // Forçar elementos filhos dos popups
+                const popupChildren = document.querySelectorAll('[role="listbox"] *, [role="dialog"] *');
+                popupChildren.forEach(child => {
+                    child.style.backgroundColor = '#ffffff';
+                    child.style.color = '#262730';
+                });
+            }
+        }
+        
+        // Executar após carregamento
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', forceLightTheme);
+        } else {
+            forceLightTheme();
+        }
+        
+        // Executar em intervalos para garantir aplicação
+        setTimeout(forceLightTheme, 100);
+        setTimeout(forceLightTheme, 500);
+        setTimeout(forceLightTheme, 1000);
+        setTimeout(forceLightTheme, 2000);
+        
+        // Observar mudanças no DOM
+        const observer = new MutationObserver(forceLightTheme);
+        observer.observe(document.body, { childList: true, subtree: true });
+        </script>
         """, unsafe_allow_html=True)
 
 # Função para gerenciar vendedores
@@ -499,6 +604,47 @@ def filter_vendas_by_vendedores(df, vendedores_cadastrados):
         return df
     return df[df['VEND.'].isin(vendedores_cadastrados.keys())]
 
+# Função para criar métricas customizadas com cores específicas
+def create_custom_metric(label, value, icon="📊"):
+    """Cria uma métrica customizada com HTML"""
+    theme = st.session_state.get('theme', 'light')
+    
+    if theme == 'dark':
+        # Tema escuro - texto claro
+        value_color = "#fafafa"
+        label_color = "#fafafa"
+    else:
+        # Tema claro - números pretos, labels escuros
+        value_color = "#262730"
+        label_color = "#262730"
+    
+    metric_html = f"""
+    <div style="
+        background-color: transparent;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        text-align: center;
+        margin: 0.5rem 0;
+    ">
+        <div style="
+            font-size: 2rem;
+            font-weight: bold;
+            color: {value_color};
+            margin-bottom: 0.5rem;
+        ">
+            {value}
+        </div>
+        <div style="
+            font-size: 0.9rem;
+            color: {label_color};
+            font-weight: 500;
+        ">
+            {icon} {label}
+        </div>
+    </div>
+    """
+    return metric_html
+
 # Função para atualizar arquivo
 def update_file(file_type, uploaded_file):
     """Atualiza arquivo CSV"""
@@ -523,7 +669,12 @@ def main():
     # Aplicar tema
     apply_theme()
     
-    st.title("📊 Dashboard de Vendas")
+    # Definir cores baseadas no tema
+    theme_color = "#262730" if st.session_state.get('theme', 'light') == 'light' else "#fafafa"
+    
+    st.markdown(f"""
+    <h1 style="color: {theme_color}; margin-bottom: 1rem;">📊 Dashboard de Vendas</h1>
+    """, unsafe_allow_html=True)
     st.markdown("---")
     
     # Carregar dados
@@ -538,7 +689,364 @@ def main():
         return
     
     # Sidebar - Seletor de tema no topo
-    st.sidebar.header("🌙 Tema")
+    st.sidebar.markdown(f"""
+    <div style="color: {theme_color}; font-weight: bold; margin-bottom: 1rem;">🌙 Tema</div>
+    """, unsafe_allow_html=True)
+    
+    # Aplicar CSS condicional baseado no tema
+    if st.session_state.get('theme', 'light') == 'light':
+        st.sidebar.markdown("""
+        <style>
+        /* CSS para tema claro - textos escuros */
+        .stToggle label {
+            color: #262730 !important;
+        }
+        .stToggle label p {
+            color: #262730 !important;
+        }
+        .stToggle label span {
+            color: #262730 !important;
+        }
+        .stToggle label * {
+            color: #262730 !important;
+        }
+        .stSidebar .stMarkdown {
+            color: #262730 !important;
+        }
+        .stSidebar .stMarkdown p {
+            color: #262730 !important;
+        }
+        .stSidebar .stMarkdown h1, .stSidebar .stMarkdown h2, .stSidebar .stMarkdown h3, 
+        .stSidebar .stMarkdown h4, .stSidebar .stMarkdown h5, .stSidebar .stMarkdown h6 {
+            color: #262730 !important;
+        }
+        .stButton > button {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+            border: 1px solid #d1d5db !important;
+        }
+        .stButton > button:hover {
+            background-color: #f9fafb !important;
+            color: #262730 !important;
+        }
+        .stTabs button {
+            color: #262730 !important;
+        }
+        .stTabs button[aria-selected="true"] {
+            color: #262730 !important;
+        }
+        .stTabs button[aria-selected="false"] {
+            color: #262730 !important;
+        }
+        .stTabs button span {
+            color: #262730 !important;
+        }
+        .stTabs button div {
+            color: #262730 !important;
+        }
+        .stTabs button * {
+            color: #262730 !important;
+        }
+        /* Menus suspensos - tema claro */
+        .stSelectbox div[data-baseweb="select"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stSelectbox div[data-baseweb="select"] input {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] div {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] div:hover {
+            background-color: #f9fafb !important;
+            color: #262730 !important;
+        }
+        .stDateInput div[data-baseweb="input"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stDateInput div[data-baseweb="input"] input {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stDateInput div[data-baseweb="input"] div[role="dialog"] {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        .stDateInput div[data-baseweb="input"] div[role="dialog"] div {
+            background-color: #ffffff !important;
+            color: #262730 !important;
+        }
+        </style>
+        <script>
+        // JavaScript para forçar menus suspensos no tema claro
+        function forceDropdownColors() {
+            if (document.querySelector('.stApp').style.backgroundColor.includes('e8eaed')) {
+                // Forçar cores nos dropdowns
+                const dropdowns = document.querySelectorAll('.stSelectbox div[data-baseweb="select"]');
+                dropdowns.forEach(dropdown => {
+                    dropdown.style.backgroundColor = '#ffffff';
+                    dropdown.style.color = '#262730';
+                });
+                
+                // Forçar cores nos inputs dos dropdowns
+                const inputs = document.querySelectorAll('.stSelectbox div[data-baseweb="select"] input');
+                inputs.forEach(input => {
+                    input.style.backgroundColor = '#ffffff';
+                    input.style.color = '#262730';
+                });
+                
+                // Forçar cores nas listas suspensas
+                const listboxes = document.querySelectorAll('.stSelectbox div[data-baseweb="select"] div[role="listbox"]');
+                listboxes.forEach(listbox => {
+                    listbox.style.backgroundColor = '#ffffff';
+                    listbox.style.color = '#262730';
+                });
+                
+                // Forçar cores nos itens das listas
+                const items = document.querySelectorAll('.stSelectbox div[data-baseweb="select"] div[role="listbox"] div');
+                items.forEach(item => {
+                    item.style.backgroundColor = '#ffffff';
+                    item.style.color = '#262730';
+                });
+                
+                // Forçar cores nos calendários
+                const calendars = document.querySelectorAll('.stDateInput div[data-baseweb="input"]');
+                calendars.forEach(calendar => {
+                    calendar.style.backgroundColor = '#ffffff';
+                    calendar.style.color = '#262730';
+                });
+                
+                // Forçar cores nos inputs dos calendários
+                const calendarInputs = document.querySelectorAll('.stDateInput div[data-baseweb="input"] input');
+                calendarInputs.forEach(input => {
+                    input.style.backgroundColor = '#ffffff';
+                    input.style.color = '#262730';
+                });
+            }
+        }
+        
+        // Executar após carregamento
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', forceDropdownColors);
+        } else {
+            forceDropdownColors();
+        }
+        
+        // Executar em intervalos
+        setTimeout(forceDropdownColors, 100);
+        setTimeout(forceDropdownColors, 500);
+        setTimeout(forceDropdownColors, 1000);
+        
+        // Observar mudanças no DOM
+        const observer = new MutationObserver(forceDropdownColors);
+        observer.observe(document.body, { childList: true, subtree: true });
+        
+        // Função mais agressiva para forçar cores no tema claro
+        function forceAllLightThemeColors() {
+            if (document.querySelector('.stApp').style.backgroundColor.includes('e8eaed')) {
+                
+                // 1. Forçar cores nos gráficos Plotly
+                const plotlyElements = document.querySelectorAll('.js-plotly-plot');
+                plotlyElements.forEach(plot => {
+                    // Forçar cores nos títulos dos eixos
+                    const xAxisTitle = plot.querySelector('.xtitle');
+                    if (xAxisTitle) {
+                        xAxisTitle.style.fill = '#262730';
+                        xAxisTitle.style.color = '#262730';
+                    }
+                    const yAxisTitle = plot.querySelector('.ytitle');
+                    if (yAxisTitle) {
+                        yAxisTitle.style.fill = '#262730';
+                        yAxisTitle.style.color = '#262730';
+                    }
+                    
+                    // Forçar cores nos ticks dos eixos
+                    const ticks = plot.querySelectorAll('.xtick text, .ytick text');
+                    ticks.forEach(tick => {
+                        tick.style.fill = '#262730';
+                        tick.style.color = '#262730';
+                    });
+                    
+                    // Forçar cores nos títulos dos gráficos
+                    const titles = plot.querySelectorAll('.gtitle');
+                    titles.forEach(title => {
+                        title.style.fill = '#262730';
+                        title.style.color = '#262730';
+                    });
+                });
+                
+                // 2. Forçar cores na tabela de detalhamento
+                const tables = document.querySelectorAll('.stDataFrame table');
+                tables.forEach(table => {
+                    table.style.backgroundColor = '#ffffff';
+                    table.style.color = '#262730';
+                    
+                    // Cabeçalhos
+                    const headers = table.querySelectorAll('th');
+                    headers.forEach(header => {
+                        header.style.backgroundColor = '#f8f9fa';
+                        header.style.color = '#262730';
+                    });
+                    
+                    // Células
+                    const cells = table.querySelectorAll('td');
+                    cells.forEach(cell => {
+                        cell.style.backgroundColor = '#ffffff';
+                        cell.style.color = '#262730';
+                    });
+                });
+                
+                // 3. Forçar cores nos menus suspensos - abordagem mais agressiva
+                const allSelectboxes = document.querySelectorAll('.stSelectbox');
+                allSelectboxes.forEach(selectbox => {
+                    const elements = selectbox.querySelectorAll('*');
+                    elements.forEach(el => {
+                        el.style.backgroundColor = '#ffffff';
+                        el.style.color = '#262730';
+                    });
+                });
+                
+                const allDateInputs = document.querySelectorAll('.stDateInput');
+                allDateInputs.forEach(dateInput => {
+                    const elements = dateInput.querySelectorAll('*');
+                    elements.forEach(el => {
+                        el.style.backgroundColor = '#ffffff';
+                        el.style.color = '#262730';
+                    });
+                });
+                
+                // 4. Forçar cores em todos os elementos de texto
+                const allTextElements = document.querySelectorAll('.stApp *');
+                allTextElements.forEach(el => {
+                    if (el.tagName && ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'SPAN', 'DIV'].includes(el.tagName)) {
+                        if (!el.closest('.stButton') && !el.closest('.stToggle')) {
+                            el.style.color = '#262730';
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Executar função agressiva
+        setTimeout(forceAllLightThemeColors, 100);
+        setTimeout(forceAllLightThemeColors, 500);
+        setTimeout(forceAllLightThemeColors, 1000);
+        setTimeout(forceAllLightThemeColors, 2000);
+        
+        // Observar mudanças para executar função agressiva
+        const aggressiveObserver = new MutationObserver(forceAllLightThemeColors);
+        aggressiveObserver.observe(document.body, { childList: true, subtree: true });
+        </script>
+        """, unsafe_allow_html=True)
+    else:
+        st.sidebar.markdown("""
+        <style>
+        /* CSS para tema escuro - textos claros */
+        .stToggle label {
+            color: #fafafa !important;
+        }
+        .stToggle label p {
+            color: #fafafa !important;
+        }
+        .stToggle label span {
+            color: #fafafa !important;
+        }
+        .stToggle label * {
+            color: #fafafa !important;
+        }
+        .stSidebar .stMarkdown {
+            color: #fafafa !important;
+        }
+        .stSidebar .stMarkdown p {
+            color: #fafafa !important;
+        }
+        .stSidebar .stMarkdown h1, .stSidebar .stMarkdown h2, .stSidebar .stMarkdown h3, 
+        .stSidebar .stMarkdown h4, .stSidebar .stMarkdown h5, .stSidebar .stMarkdown h6 {
+            color: #fafafa !important;
+        }
+        .stButton > button {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+            border: 1px solid #404040 !important;
+        }
+        .stButton > button:hover {
+            background-color: #404040 !important;
+            color: #fafafa !important;
+        }
+        .stTabs button {
+            color: #fafafa !important;
+        }
+        .stTabs button[aria-selected="true"] {
+            color: #fafafa !important;
+        }
+        .stTabs button[aria-selected="false"] {
+            color: #fafafa !important;
+        }
+        .stTabs button span {
+            color: #fafafa !important;
+        }
+        .stTabs button div {
+            color: #fafafa !important;
+        }
+        .stTabs button * {
+            color: #fafafa !important;
+        }
+        /* Menus suspensos - tema escuro */
+        .stSelectbox div[data-baseweb="select"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stSelectbox div[data-baseweb="select"] input {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] div {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stSelectbox div[data-baseweb="select"] div[role="listbox"] div:hover {
+            background-color: #404040 !important;
+            color: #fafafa !important;
+        }
+        .stDateInput div[data-baseweb="input"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stDateInput div[data-baseweb="input"] input {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stDateInput div[data-baseweb="input"] div[role="dialog"] {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        .stDateInput div[data-baseweb="input"] div[role="dialog"] div {
+            background-color: #262730 !important;
+            color: #fafafa !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+    
     theme = st.sidebar.toggle(
         "Modo Escuro",
         value=st.session_state.get('theme', 'light') == 'dark',
@@ -556,7 +1064,9 @@ def main():
         st.rerun()
     
     # Sidebar para filtros
-    st.sidebar.header("🔍 Filtros")
+    st.sidebar.markdown(f"""
+    <div style="color: {theme_color}; font-weight: bold; margin-bottom: 1rem;">🔍 Filtros</div>
+    """, unsafe_allow_html=True)
     
     # Inicializar filtros no session state
     if 'filtro_data_inicio' not in st.session_state:
@@ -582,11 +1092,13 @@ def main():
         data_inicio = st.session_state.filtro_data_inicio if st.session_state.filtro_data_inicio else data_inicio_padrao
         data_fim = st.session_state.filtro_data_fim if st.session_state.filtro_data_fim else data_fim_padrao
         
+        
         date_range = st.sidebar.date_input(
             "Selecione o período:",
             value=(data_inicio, data_fim),
             min_value=min_date,
             max_value=max_date,
+            format="DD/MM/YYYY",
             key=f"date_filter_{st.session_state.get('reset_counter', 0)}"
         )
         
@@ -681,13 +1193,17 @@ def main():
             st.rerun()
     
     # Botão de atualização na sidebar
-    st.sidebar.header("🔄 Atualizar Dados")
+    st.sidebar.markdown(f"""
+    <div style="color: {theme_color}; font-weight: bold; margin-bottom: 1rem;">🔄 Atualizar Dados</div>
+    """, unsafe_allow_html=True)
     
     if st.sidebar.button("📈 Atualizar Vendas"):
         st.session_state.show_vendas_upload = True
     
     # Seção de gerenciamento de vendedores
-    st.sidebar.header("👥 Gerenciar Vendedores")
+    st.sidebar.markdown(f"""
+    <div style="color: {theme_color}; font-weight: bold; margin-bottom: 1rem;">👥 Gerenciar Vendedores</div>
+    """, unsafe_allow_html=True)
     
     # Aba para gerenciar vendedores
     tab1, tab2, tab3, tab4 = st.sidebar.tabs(["📋 Listar", "➕ Adicionar", "✏️ Editar", "🗑️ Excluir"])
@@ -847,29 +1363,32 @@ def main():
             return f"📈 Resumo de Vendas - {periodo_texto} - {vendedores_texto}"
         
         # Exibir título dinâmico
-        st.header(criar_titulo_resumo())
+        titulo_resumo = criar_titulo_resumo()
+        st.markdown(f"""
+        <h2 style="color: {theme_color}; margin-bottom: 1rem;">{titulo_resumo}</h2>
+        """, unsafe_allow_html=True)
         
         col1, col2, col3, col4, col5 = st.columns(5)
         
         with col1:
             total_vendas = vendas_filtradas['VR. LIQ.'].sum()
-            st.metric("💰 Total de Vendas", f"R$ {total_vendas:,.2f}")
+            st.markdown(create_custom_metric("Total de Vendas", f"R$ {total_vendas:,.2f}", "💰"), unsafe_allow_html=True)
         
         with col2:
             num_vendas = len(vendas_filtradas)
-            st.metric("📊 Número de Vendas", f"{num_vendas:,}")
+            st.markdown(create_custom_metric("Número de Vendas", f"{num_vendas:,}", "📊"), unsafe_allow_html=True)
         
         with col3:
             ticket_medio = total_vendas / num_vendas if num_vendas > 0 else 0
-            st.metric("🎯 Ticket Médio", f"R$ {ticket_medio:,.2f}")
+            st.markdown(create_custom_metric("Ticket Médio", f"R$ {ticket_medio:,.2f}", "🎯"), unsafe_allow_html=True)
         
         with col4:
             vendedores_unicos = vendas_filtradas['VEND.'].nunique()
-            st.metric("👥 Vendedores Ativos", f"{vendedores_unicos}")
+            st.markdown(create_custom_metric("Vendedores Ativos", f"{vendedores_unicos}", "👥"), unsafe_allow_html=True)
         
         with col5:
             total_desconto = (vendas_filtradas['VR. BRUTO'] - vendas_filtradas['VR. LIQ.']).sum()
-            st.metric("💸 Total de Descontos", f"R$ {total_desconto:,.2f}")
+            st.markdown(create_custom_metric("Total de Descontos", f"R$ {total_desconto:,.2f}", "💸"), unsafe_allow_html=True)
         
         st.markdown("---")
         
@@ -877,7 +1396,10 @@ def main():
         col1, col2 = st.columns(2)
         
         with col1:
-            st.subheader("📊 Vendas por Vendedor")
+            chart_title_color = "#262730" if st.session_state.get('theme', 'light') == 'light' else "#fafafa"
+            st.markdown(f"""
+            <h3 style="color: {chart_title_color}; margin-bottom: 1rem;">📊 Vendas por Vendedor</h3>
+            """, unsafe_allow_html=True)
             
             # Container com chave dinâmica para reset visual
             with st.container(key=f"container_vendedor_{st.session_state.get('reset_counter', 0)}"):
@@ -894,11 +1416,56 @@ def main():
                     title="Vendas por Vendedor",
                     labels={'VR. LIQ.': 'Valor (R$)', 'Nome': 'Vendedor'}
                 )
-                fig_vendedor.update_layout(xaxis_tickangle=-45)
-                st.plotly_chart(fig_vendedor, width='stretch', config={'displayModeBar': False})
+                
+                # Aplicar cores baseadas no tema
+                if st.session_state.get('theme', 'light') == 'light':
+                    fig_vendedor.update_layout(
+                        xaxis_tickangle=-45,
+                        font_color='#262730',
+                        title_font_color='#262730',
+                        xaxis=dict(
+                            color='#262730',
+                            tickfont=dict(color='#262730'),
+                        ),
+                        yaxis=dict(
+                            color='#262730',
+                            tickfont=dict(color='#262730'),
+                        ),
+                        plot_bgcolor='#ffffff',
+                        paper_bgcolor='#ffffff'
+                    )
+                    # Forçar cores nos elementos do gráfico
+                    fig_vendedor.update_traces(
+                        textfont_color='#262730',
+                        marker_color='#1f77b4'
+                    )
+                else:
+                    fig_vendedor.update_layout(
+                        xaxis_tickangle=-45,
+                        font_color='#fafafa',
+                        title_font_color='#fafafa',
+                        xaxis=dict(
+                            color='#fafafa',
+                            tickfont=dict(color='#fafafa'),
+                        ),
+                        yaxis=dict(
+                            color='#fafafa',
+                            tickfont=dict(color='#fafafa'),
+                        ),
+                        plot_bgcolor='#0e1117',
+                        paper_bgcolor='#0e1117'
+                    )
+                    # Forçar cores nos elementos do gráfico
+                    fig_vendedor.update_traces(
+                        textfont_color='#fafafa',
+                        marker_color='#1f77b4'
+                    )
+                st.plotly_chart(fig_vendedor, config={'displayModeBar': False, 'responsive': True})
         
         with col2:
-            st.subheader("📈 Vendas por Data")
+            st.markdown(f"""
+            <h3 style="color: {chart_title_color}; margin-bottom: 1rem;">📈 Vendas por Data</h3>
+            """, unsafe_allow_html=True)
             
             # Container com chave dinâmica para reset visual
             with st.container(key=f"container_data_{st.session_state.get('reset_counter', 0)}"):
@@ -913,10 +1480,56 @@ def main():
                     title="Evolução das Vendas",
                     labels={'VR. LIQ.': 'Valor (R$)', 'DATA': 'Data'}
                 )
-                st.plotly_chart(fig_data, width='stretch', config={'displayModeBar': False})
+                
+                # Aplicar cores baseadas no tema
+                if st.session_state.get('theme', 'light') == 'light':
+                    fig_data.update_layout(
+                        font_color='#262730',
+                        title_font_color='#262730',
+                        xaxis=dict(
+                            color='#262730',
+                            tickfont=dict(color='#262730'),
+                        ),
+                        yaxis=dict(
+                            color='#262730',
+                            tickfont=dict(color='#262730'),
+                        ),
+                        plot_bgcolor='#ffffff',
+                        paper_bgcolor='#ffffff'
+                    )
+                    # Forçar cores nos elementos do gráfico
+                    fig_data.update_traces(
+                        textfont_color='#262730',
+                        line_color='#1f77b4'
+                    )
+                else:
+                    fig_data.update_layout(
+                        font_color='#fafafa',
+                        title_font_color='#fafafa',
+                        xaxis=dict(
+                            color='#fafafa',
+                            tickfont=dict(color='#fafafa'),
+                        ),
+                        yaxis=dict(
+                            color='#fafafa',
+                            tickfont=dict(color='#fafafa'),
+                        ),
+                        plot_bgcolor='#0e1117',
+                        paper_bgcolor='#0e1117'
+                    )
+                    # Forçar cores nos elementos do gráfico
+                    fig_data.update_traces(
+                        textfont_color='#fafafa',
+                        line_color='#1f77b4'
+                    )
+                st.plotly_chart(fig_data, config={'displayModeBar': False, 'responsive': True})
+        
         
         # Tabela detalhada
-        st.subheader("📋 Detalhamento das Vendas")
+        st.markdown(f"""
+        <h3 style="color: {chart_title_color}; margin-bottom: 1rem;">📋 Detalhamento das Vendas</h3>
+        """, unsafe_allow_html=True)
+        
         
         # Preparar dados para exibição
         vendas_display = vendas_filtradas.copy()
@@ -944,14 +1557,96 @@ def main():
         # Formatar data para exibir apenas a data (sem hora)
         vendas_display['Data'] = vendas_display['Data'].dt.strftime('%d/%m/%Y')
         
-        st.dataframe(vendas_display, width='stretch', key=f"tabela_detalhamento_{st.session_state.get('reset_counter', 0)}")
+        # Criar tabela HTML customizada para controle total de cores
+        theme = st.session_state.get('theme', 'light')
+        
+        if theme == 'light':
+            # Cores para tema claro
+            table_bg = '#ffffff'
+            header_bg = '#f8f9fa'
+            text_color = '#262730'
+            border_color = '#d1d5db'
+        else:
+            # Cores para tema escuro
+            table_bg = '#0e1117'
+            header_bg = '#262730'
+            text_color = '#fafafa'
+            border_color = '#404040'
+        
+        # Gerar HTML da tabela
+        html_table = f"""
+        <style>
+        .custom-table {{
+            width: 100%;
+            border-collapse: collapse;
+            background-color: {table_bg};
+            color: {text_color};
+            font-size: 14px;
+        }}
+        .custom-table th {{
+            background-color: {header_bg};
+            color: {text_color};
+            padding: 12px;
+            text-align: left;
+            border: 1px solid {border_color};
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }}
+        .custom-table td {{
+            background-color: {table_bg};
+            color: {text_color};
+            padding: 10px 12px;
+            border: 1px solid {border_color};
+        }}
+        .custom-table tr:hover td {{
+            background-color: {header_bg};
+        }}
+        .table-container {{
+            max-height: 600px;
+            overflow-y: auto;
+            overflow-x: auto;
+            border: 1px solid {border_color};
+            border-radius: 4px;
+        }}
+        </style>
+        <div class="table-container">
+        <table class="custom-table">
+        <thead>
+        <tr>
+        """
+        
+        # Adicionar cabeçalhos
+        for col in vendas_display.columns:
+            html_table += f"<th>{col}</th>"
+        
+        html_table += """
+        </tr>
+        </thead>
+        <tbody>
+        """
+        
+        # Adicionar linhas
+        for _, row in vendas_display.iterrows():
+            html_table += "<tr>"
+            for col in vendas_display.columns:
+                html_table += f"<td>{row[col]}</td>"
+            html_table += "</tr>"
+        
+        html_table += """
+        </tbody>
+        </table>
+        </div>
+        """
+        
+        st.markdown(html_table, unsafe_allow_html=True)
         
     else:
         st.warning("Nenhuma venda encontrada para os filtros selecionados.")
     
     # Rodapé
     st.markdown("---")
-    st.markdown("Dashboard de Vendas - Desenvolvido com Streamlit")
 
 if __name__ == "__main__":
     main()

@@ -87,6 +87,7 @@ secrets.json
 test_data/
 local/
 dev/
+image/
 
 # Arquivos de backup
 *.backup
